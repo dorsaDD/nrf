@@ -1,44 +1,38 @@
-# Wearable MVP (nRF52840DK + nRF Connect SDK / Zephyr)
+# Wearable Embedded Systems Prototype
 
-This is a minimal skeleton for your internship project. It compiles on **nRF52840DK (PCA10056)** using **nRF Connect SDK** (Zephyr).
+![nRF52840](https://img.shields.io/badge/Hardware-nRF52840-1671A3)
+![Zephyr](https://img.shields.io/badge/RTOS-Zephyr-7159C1)
+![C](https://img.shields.io/badge/Language-C-00599C?logo=c&logoColor=white)
 
-## Features
-- Threaded architecture: radio, sensor, and timer threads print lifecycle messages.
-- Timer thread simulates periodic physiological sampling (currently every 10s).
-- BLE advertising with device name `Wearable` (no GATT yet).
-- Power-friendly structure (no busy loops; threads sleep).
+An early-stage wearable-device prototype for exploring embedded sensing and low-power wireless development with the Nordic nRF52840 development kit.
 
-## Prerequisites
-- Install **nRF Connect SDK** (recommended v2.6.x or later) via *nRF Connect for Desktop → Toolchain Manager* or CLI.
-- Have a nRF52840DK connected over USB.
+**Status:** Minimal proof-of-concept / starter implementation, not a finished medical or sensor measurement device.
 
-## Build & Flash
+## Design
+
+- Threaded structure for radio, sensor and timer tasks.
+- Periodic simulated physiological sampling (10-second interval in the prototype).
+- BLE advertising with device name `Wearable`.
+- Sleeping threads instead of busy waiting.
+
+The current prototype does not implement a GATT data service or validate actual physiological measurements.
+
+## Run the prototype
+
+The implementation is distributed as ZIP archives in this repository. Extract one archive, move the `wearable_mvp` folder into your nRF Connect SDK workspace, and install nRF Connect SDK / Zephyr and the matching toolchain. Connect an nRF52840DK via USB.
+
 ```bash
-# From your NCS workspace root (where 'west' works)
 west build -b nrf52840dk/nrf52840 wearable_mvp/app -p
 west flash
 ```
 
-Open a serial console to view logs, or use RTT after you enable it later.
+Open a serial console to inspect lifecycle logs. Build and deployment instructions are carried forward from the original project notes and have not been independently retested in this documentation update.
 
-## Project Layout
-```
-wearable_mvp/
-├─ app/
-│  ├─ CMakeLists.txt
-│  ├─ prj.conf
-│  ├─ boards/
-│  │  └─ nrf52840dk_nrf52840.overlay
-│  └─ src/
-│     ├─ main.c
-│     ├─ threads.c
-│     ├─ radio.c
-│     └─ power.c
-└─ README.md
-```
+## Planned improvements
 
-## Next Steps
-- Replace timer period with `K_HOURS(1)` after testing.
-- Add accelerometer GPIO interrupt and I2C driver bring-up.
-- Create a custom GATT service or use NUS for data uplink.
-- Tighten power: disable UART console, use RTT, and device runtime PM.
+- Real accelerometer / sensor input and I2C driver integration.
+- GATT service or Nordic UART Service for data transmission.
+- Power profiling and runtime power management.
+- Hardware validation and reproducible measurements.
+
+This prototype is separate from the collaborative NISC Wearable research repository.
